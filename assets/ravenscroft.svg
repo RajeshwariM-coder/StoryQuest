@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Shadows at Ravenscroft Manor illustration">
+  <defs>
+    <linearGradient id="n" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#070917"/><stop offset="60%" stop-color="#1b1236"/><stop offset="100%" stop-color="#0a0f1f"/>
+    </linearGradient>
+    <filter id="g2"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#n)"/>
+  <circle cx="620" cy="105" r="52" fill="#e2e8f0" opacity="0.88" filter="url(#g2)"/>
+  <!-- Manor silhouette -->
+  <path d="M160 410 L160 220 L230 165 L290 215 L290 140 L340 85 L390 140 L390 200 L480 200 L480 130 L535 75 L590 130 L590 220 L650 220 L650 410 Z" fill="#0d1226"/>
+  <!-- Glowing windows -->
+  <g fill="#fbbf24" filter="url(#g2)">
+    <rect x="330" y="150" width="20" height="32" rx="10"/>
+    <rect x="525" y="145" width="20" height="34" rx="10"/>
+    <rect x="215" y="255" width="24" height="38" rx="4"/>
+    <rect x="425" y="255" width="24" height="38" rx="4"/>
+    <rect x="580" y="255" width="24" height="38" rx="4"/>
+  </g>
+  <!-- Iron fence -->
+  <path d="M0 410 L800 410" stroke="#334155" stroke-width="5"/>
+  <path d="M0 390 L800 390" stroke="#1e293b" stroke-width="3"/>
+  <!-- Raven silhouettes -->
+  <path d="M120 120 Q135 105 150 118 Q165 105 180 120 Q160 115 150 124 Q140 115 120 120 Z" fill="#020617"/>
+  <path d="M210 95 Q222 83 234 93 Q246 83 258 95 Q242 91 234 98 Q226 91 210 95 Z" fill="#020617"/>
+</svg>

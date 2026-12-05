@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="The Midnight Masquerade illustration">
+  <defs>
+    <linearGradient id="ball" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#140c2b"/><stop offset="55%" stop-color="#341452"/><stop offset="100%" stop-color="#17163b"/>
+    </linearGradient>
+    <filter id="mg"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#ball)"/>
+  <!-- Chandelier -->
+  <g stroke="#fbbf24" stroke-width="2" fill="none" opacity="0.85" filter="url(#mg)">
+    <line x1="400" y1="0" x2="400" y2="75"/>
+    <ellipse cx="400" cy="85" rx="95" ry="18"/>
+    <ellipse cx="400" cy="115" rx="60" ry="12"/>
+  </g>
+  <g fill="#fef08a" filter="url(#mg)">
+    <circle cx="320" cy="78" r="4"/><circle cx="360" cy="88" r="4"/><circle cx="400" cy="92" r="5"/>
+    <circle cx="440" cy="88" r="4"/><circle cx="480" cy="78" r="4"/>
+  </g>
+  <!-- Golden Masquerade Mask -->
+  <g transform="translate(400, 255)" filter="url(#mg)">
+    <path d="M-120,-20 Q-70,-65 0,-30 Q70,-65 120,-20 Q115,35 60,42 Q20,45 0,20 Q-20,45 -60,42 Q-115,35 -120,-20 Z" fill="#1e1238" stroke="#fbbf24" stroke-width="5"/>
+    <ellipse cx="-52" cy="-5" rx="28" ry="15" fill="#090614" stroke="#fde047" stroke-width="2"/>
+    <ellipse cx="52" cy="-5" rx="28" ry="15" fill="#090614" stroke="#fde047" stroke-width="2"/>
+    <circle cx="0" cy="-18" r="6" fill="#f472b6"/>
+  </g>
+</svg>

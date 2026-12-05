@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StoryQuest – Choose Your Own Adventure</title>
+  <meta name="description" content="StoryQuest is an interactive storytelling platform combining branching visual novels, text-based adventures, gamified quests, and hands-on coding adventures." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient Background Layers -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="starfield"></div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="brand-logo" data-nav="home" aria-label="StoryQuest Home">
+        <span class="logo-emblem" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+            <rect x="2" y="2" width="32" height="32" rx="10" fill="url(#logoGrad)" />
+            <path d="M18 7L21.5 14.5L29 18L21.5 21.5L18 29L14.5 21.5L7 18L14.5 14.5L18 7Z" fill="#fff" opacity="0.95"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#8b5cf6"/>
+                <stop offset="1" stop-color="#22d3ee"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="logo-text">Story<span>Quest</span></span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active" data-nav="home">Home</a>
+        <a href="#explore" class="nav-link" data-nav="explore">Explore Stories</a>
+        <a href="#progress" class="nav-link" data-nav="progress">My Progress</a>
+        <a href="#about" class="nav-link" data-nav="about">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="hud-xp-pill" id="nav-xp-btn" type="button" title="View My Progress & Badges">
+          <span class="hud-level" id="hud-level">Lvl 1</span>
+          <span class="hud-divider">•</span>
+          <span class="hud-xp" id="hud-xp">0 XP</span>
+        </button>
+
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Toggle Dark or Light Mode" title="Toggle Dark / Light Mode">
+          <span class="theme-icon-dark" aria-hidden="true">🌙</span>
+          <span class="theme-icon-light" aria-hidden="true">☀️</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="main-shell">
+
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <section class="view active" id="view-home" aria-labelledby="hero-title">
+      <!-- Hero Section -->
+      <div class="hero-section">
+        <div class="hero-content">
+          <div class="hero-pill">
+            <span class="pulse-dot"></span>
+            Interactive Visual Novels • Branching Adventures • Coding Quests
+          </div>
+          <h1 class="hero-title" id="hero-title">Every Choice Creates a New Story.</h1>
+          <p class="hero-subtitle">Enter a world of adventures. Make decisions. Discover your destiny.</p>
+
+          <div class="hero-cta-row">
+            <button class="btn btn-primary btn-glow btn-lg" id="hero-start-btn" type="button">
+              <span>Start Your Adventure</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
+            <button class="btn btn-secondary btn-lg" id="hero-explore-btn" type="button">
+              Explore Library
+            </button>
+            <button class="btn btn-accent btn-lg" id="hero-coding-btn" type="button">
+              &lt;/&gt; Coding Mode
+            </button>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-chip">
+              <strong id="stat-total-stories">12</strong>
+              <span>Playable Adventures</span>
+            </div>
+            <div class="stat-chip">
+              <strong id="stat-total-endings">37</strong>
+              <span>Unique Endings</span>
+            </div>
+            <div class="stat-chip">
+              <strong>6</strong>
+              <span>Story Realms</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Visual Novel Hero Preview -->
+        <div class="hero-showcase">
+          <div class="showcase-card">
+            <div class="showcase-media">
+              <img src="assets/forest.svg" alt="The Mysterious Forest preview artwork" />
+              <span class="showcase-tag">Featured Quest • Fantasy &amp; Magic</span>
+            </div>
+            <div class="showcase-body">
+              <div class="showcase-meta">
+                <span>🌲 Scene 1 Preview</span>
+                <span>4 Endings</span>
+              </div>
+              <h3>The Mysterious Forest</h3>
+              <p class="showcase-quote">"You wake up in a mysterious forest. You don't remember how you got there. You notice two paths."</p>
+              <div class="showcase-mini-choices">
+                <button class="mini-choice" type="button" data-quick-story="mysterious-forest" data-quick-choice="enter_forest">
+                  <span>A</span> Enter the dark forest →
+                </button>
+                <button class="mini-choice" type="button" data-quick-story="mysterious-forest" data-quick-choice="follow_river">
+                  <span>B</span> Follow the river →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Adventure Challenge Strip -->
+      <section class="daily-banner glass-card" aria-label="Daily Adventure Challenge">
+        <div class="daily-info">
+          <span class="daily-badge">⚡ Daily Adventure Challenge</span>
+          <h2 id="daily-title">Loading today's quest...</h2>
+          <p id="daily-desc"></p>
+        </div>
+        <div class="daily-actions">
+          <div class="daily-reward" id="daily-reward">+75 XP Bonus</div>
+          <button class="btn btn-primary" id="daily-action-btn" type="button">Accept Challenge</button>
+        </div>
+      </section>
+
+      <!-- Featured Stories -->
+      <section class="section-block" id="featured-stories">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Curated Adventures</span>
+            <h2>Featured Stories</h2>
+          </div>
+          <button class="btn btn-ghost" type="button" data-nav="explore">View All 12 Stories →</button>
+        </div>
+        <div class="story-grid" id="featured-story-grid"></div>
+      </section>
+
+      <!-- 6 Story Categories -->
+      <section class="section-block">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Choose Your Genre</span>
+            <h2>Explore 6 Interactive Realms</h2>
+          </div>
+        </div>
+        <div class="category-grid" id="home-category-grid"></div>
+      </section>
+
+      <!-- Coding Adventure Mode Spotlight -->
+      <section class="coding-spotlight glass-card">
+        <div class="coding-spotlight-content">
+          <span class="section-kicker">Interactive Learning Mode</span>
+          <h2>Coding Adventures: Learn by Living the Story</h2>
+          <p>Step into the shoes of a developer facing real product launches and live production incidents. Your technical decisions shape the plot while interactive <strong>HTML</strong>, <strong>CSS</strong>, <strong>JavaScript</strong>, and <strong>Java</strong> challenges give you instant feedback and explanations.</p>
+          <div class="tech-pills">
+            <span class="tech-pill html">HTML5</span>
+            <span class="tech-pill css">CSS3</span>
+            <span class="tech-pill js">JavaScript</span>
+            <span class="tech-pill java">Java</span>
+          </div>
+          <div class="coding-spotlight-actions">
+            <button class="btn btn-primary btn-glow" id="spotlight-juniordev-btn" type="button">
+              Play: Junior Dev's First Launch →
+            </button>
+            <button class="btn btn-secondary" id="spotlight-bughunt-btn" type="button">
+              Play: Bug Hunt in Production
+            </button>
+          </div>
+        </div>
+        <div class="coding-spotlight-preview">
+          <div class="terminal-mock">
+            <div class="terminal-bar">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+              <span class="terminal-title">storyquest-challenge.js</span>
+            </div>
+            <pre><code>// Scene: First Webpage Briefing
+"You are a junior developer. Your manager
+ asks you to create your first webpage."
+
+▸ Choice A: Learn HTML first.
+▸ Choice B: Start designing with CSS.
+▸ Choice C: Jump directly into JavaScript.</code></pre>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== VIEW 2: EXPLORE STORIES ==================== -->
+    <section class="view" id="view-explore" aria-label="Explore Stories">
+      <div class="page-banner">
+        <div>
+          <span class="section-kicker">Story Library</span>
+          <h1>Explore Adventures</h1>
+          <p>Filter by realm, difficulty, or status. Earn XP to unlock special master quests.</p>
+        </div>
+        <div class="explore-summary" id="explore-summary"></div>
+      </div>
+
+      <div class="filter-bar glass-card">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input type="search" id="story-search" placeholder="Search stories, themes, or coding languages..." aria-label="Search stories" />
+        </div>
+
+        <div class="filter-controls">
+          <select id="difficulty-filter" aria-label="Filter by difficulty">
+            <option value="all">All Difficulties</option>
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+          </select>
+
+          <select id="status-filter" aria-label="Filter by status">
+            <option value="all">All Stories</option>
+            <option value="unlocked">Unlocked Only</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="category-tabs" id="explore-category-tabs" role="tablist" aria-label="Story Categories"></div>
+
+      <div class="story-grid" id="explore-story-grid"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: INTERACTIVE STORY ENGINE ==================== -->
+    <section class="view" id="view-reader" aria-label="Interactive Story Engine">
+      <div class="reader-topbar glass-card">
+        <div class="reader-left">
+          <button class="btn btn-ghost btn-sm" id="reader-exit-btn" type="button">← Library</button>
+          <div class="reader-title-wrap">
+            <span class="reader-category-tag" id="reader-category">Category</span>
+            <h2 id="reader-story-title">Story Title</h2>
+          </div>
+        </div>
+
+        <div class="reader-controls">
+          <div class="reader-depth-pill" id="reader-step-indicator">Scene 1</div>
+          <button class="btn btn-secondary btn-sm" id="reader-back-btn" type="button" title="Revisit previous choice">
+            ↩ Back
+          </button>
+          <button class="btn btn-secondary btn-sm" id="reader-restart-btn" type="button" title="Restart story from Scene 1">
+            ↻ Restart
+          </button>
+          <button class="btn btn-ghost btn-sm" id="reader-log-toggle" type="button">
+            📜 Log
+          </button>
+        </div>
+      </div>
+
+      <div class="reader-layout">
+        <!-- Main Visual Novel Stage -->
+        <article class="story-stage glass-card">
+          <div class="scene-visual">
+            <img id="scene-image" src="assets/forest.svg" alt="Current story scene illustration" />
+            <div class="scene-visual-overlay"></div>
+            <div class="scene-badges">
+              <span class="scene-location" id="scene-location">📍 Unknown Location</span>
+              <span class="scene-mood" id="scene-mood">✨ Atmospheric</span>
+            </div>
+            <div class="scene-progress-track" title="Story Path Progression">
+              <div class="scene-progress-fill" id="scene-progress-fill"></div>
+            </div>
+          </div>
+
+          <!-- Acquired Flags / Consequence Inventory -->
+          <div class="consequence-bar" id="consequence-bar" aria-live="polite"></div>
+
+          <!-- Scene Narrative Body -->
+          <div class="scene-body">
+            <div class="scene-speaker" id="scene-speaker" hidden></div>
+            <h3 class="scene-heading" id="scene-heading"></h3>
+            <div class="scene-text" id="scene-text"></div>
+
+            <!-- Consequence Feedback Banner -->
+            <div class="consequence-notice" id="consequence-notice" hidden></div>
+
+            <!-- Interactive Coding Challenge Widget (for Coding Adventures) -->
+            <div class="coding-challenge-box" id="coding-challenge-box" hidden>
+              <div class="challenge-header">
+                <div class="challenge-title-row">
+                  <span class="challenge-lang-badge" id="challenge-lang">HTML</span>
+                  <h4 id="challenge-title">Coding Challenge</h4>
+                </div>
+                <span class="challenge-xp" id="challenge-xp">+30 XP</span>
+              </div>
+              <p class="challenge-prompt" id="challenge-prompt"></p>
+
+              <div class="challenge-editor-wrap">
+                <label class="editor-label" for="challenge-code-input">Your Code:</label>
+                <textarea id="challenge-code-input" class="code-editor" rows="5" spellcheck="false"></textarea>
+              </div>
+
+              <div class="challenge-actions">
+                <button class="btn btn-primary" id="challenge-run-btn" type="button">▶ Run &amp; Verify</button>
+                <button class="btn btn-ghost btn-sm" id="challenge-hint-btn" type="button">💡 Show Hint</button>
+                <button class="btn btn-ghost btn-sm" id="challenge-reset-btn" type="button">↺ Reset Starter</button>
+              </div>
+
+              <div class="challenge-hint" id="challenge-hint" hidden></div>
+              <div class="challenge-feedback" id="challenge-feedback" hidden></div>
+              <div class="challenge-output-wrap" id="challenge-output-wrap" hidden>
+                <span class="output-label">Live Output / Console:</span>
+                <div class="challenge-output" id="challenge-output"></div>
+              </div>
+            </div>
+
+            <!-- Branching Choices Container -->
+            <div class="choices-container" id="choices-container"></div>
+
+            <!-- Ending Summary Card -->
+            <div class="ending-panel" id="ending-panel" hidden>
+              <div class="ending-ribbon" id="ending-ribbon">Ending Discovered</div>
+              <h3 id="ending-title"></h3>
+              <p id="ending-summary"></p>
+
+              <div class="ending-stats-grid">
+                <div class="ending-stat">
+                  <span>XP Earned</span>
+                  <strong id="ending-xp">+60 XP</strong>
+                </div>
+                <div class="ending-stat">
+                  <span>Endings Found</span>
+                  <strong id="ending-count">1 / 4</strong>
+                </div>
+                <div class="ending-stat">
+                  <span>Story Completion</span>
+                  <strong id="ending-percent">25%</strong>
+                </div>
+              </div>
+
+              <div class="ending-actions">
+                <button class="btn btn-primary btn-glow" id="ending-replay-btn" type="button">↻ Replay for New Ending</button>
+                <button class="btn btn-secondary" id="ending-back-btn" type="button">↩ Try Different Last Choice</button>
+                <button class="btn btn-ghost" id="ending-explore-btn" type="button">Explore More Stories</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Collapsible Story History Log -->
+        <aside class="story-log-panel glass-card" id="story-log-panel">
+          <div class="log-header">
+            <h3>📜 Journey Log</h3>
+            <button class="btn btn-ghost btn-sm" id="close-log-btn" type="button" aria-label="Close Story Log">✕</button>
+          </div>
+          <p class="log-subtitle">Track every decision and consequence in this run.</p>
+          <ol class="log-timeline" id="story-log-list"></ol>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: MY PROGRESS & GAMIFICATION ==================== -->
+    <section class="view" id="view-progress" aria-label="My Progress and Profile Dashboard">
+      <div class="page-banner">
+        <div>
+          <span class="section-kicker">Adventurer Profile</span>
+          <h1>My Progress &amp; Achievements</h1>
+          <p>Your progress, unlocked stories, badges, and history are saved automatically in your browser.</p>
+        </div>
+        <button class="btn btn-ghost btn-sm danger-text" id="reset-progress-btn" type="button">Reset Saved Data</button>
+      </div>
+
+      <!-- Profile Overview Card -->
+      <div class="profile-hero glass-card">
+        <div class="profile-identity">
+          <button class="avatar-picker-btn" id="avatar-cycle-btn" type="button" title="Click to change adventurer avatar">🧙</button>
+          <div>
+            <div class="profile-name-row">
+              <input type="text" id="player-name-input" class="player-name-input" maxlength="20" aria-label="Adventurer Name" />
+              <span class="level-badge" id="profile-level-badge">Level 1 • Novice Wanderer</span>
+            </div>
+            <div class="xp-bar-wrap">
+              <div class="xp-bar-labels">
+                <span id="profile-xp-text">0 XP</span>
+                <span id="profile-next-xp">Next Level: 100 XP</span>
+              </div>
+              <div class="xp-bar-track">
+                <div class="xp-bar-fill" id="profile-xp-fill"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-metrics">
+          <div class="metric-box">
+            <strong id="metric-endings">0 / 37</strong>
+            <span>Endings Discovered</span>
+          </div>
+          <div class="metric-box">
+            <strong id="metric-completion">0%</strong>
+            <span>Overall Completion</span>
+          </div>
+          <div class="metric-box">
+            <strong id="metric-badges">0 / 10</strong>
+            <span>Badges Earned</span>
+          </div>
+          <div class="metric-box">
+            <strong id="metric-coding">0</strong>
+            <span>Coding Challenges Solved</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resume In-Progress Stories -->
+      <section class="section-block" id="resume-section">
+        <div class="section-header">
+          <h2>Continue Your Adventures</h2>
+        </div>
+        <div class="resume-grid" id="resume-grid"></div>
+      </section>
+
+      <!-- Achievements & Badges -->
+      <section class="section-block">
+        <div class="section-header">
+          <h2>Badges &amp; Achievements</h2>
+        </div>
+        <div class="badges-grid" id="badges-grid"></div>
+      </section>
+
+      <!-- Leaderboard & Story Completion Grid -->
+      <div class="dashboard-split">
+        <section class="glass-card panel-box">
+          <div class="panel-head">
+            <h2>🏆 Adventurer Leaderboard</h2>
+            <span class="panel-sub">Your live rank updates as you earn XP</span>
+          </div>
+          <div class="leaderboard-list" id="leaderboard-list"></div>
+        </section>
+
+        <section class="glass-card panel-box">
+          <div class="panel-head">
+            <h2>📚 Story Completion Tracker</h2>
+            <span class="panel-sub">Discover every ending to master a realm</span>
+          </div>
+          <div class="story-tracker-list" id="story-tracker-list"></div>
+        </section>
+      </div>
+
+      <!-- Story History -->
+      <section class="section-block">
+        <div class="glass-card panel-box">
+          <div class="panel-head">
+            <h2>🕰️ Completed Story History</h2>
+            <span class="panel-sub">Chronological record of endings reached</span>
+          </div>
+          <div class="history-list" id="history-list"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== VIEW 5: ABOUT ==================== -->
+    <section class="view" id="view-about" aria-label="About StoryQuest">
+      <div class="page-banner">
+        <div>
+          <span class="section-kicker">Platform Overview</span>
+          <h1>About StoryQuest</h1>
+          <p>Where interactive fiction, visual novel aesthetics, gamified exploration, and practical coding education unite.</p>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="glass-card about-card">
+          <div class="about-icon">🧭</div>
+          <h3>Data-Driven Branching Engine</h3>
+          <p>Every story in StoryQuest is powered by a clean JavaScript scene graph. Choices don't just change flavor text—they grant items, shift alliances, unlock secret branches, and lead to genuinely distinct endings.</p>
+        </div>
+        <div class="glass-card about-card">
+          <div class="about-icon">💻</div>
+          <h3>Learn Code Inside the Plot</h3>
+          <p>In Coding Adventures, you learn HTML, CSS, JavaScript, and Java by solving real narrative scenarios with instant verification, live output previews, hints, and beginner-friendly explanations.</p>
+        </div>
+        <div class="glass-card about-card">
+          <div class="about-icon">🏅</div>
+          <h3>Play Instantly, Keep Progress</h3>
+          <p>No sign-up wall. Jump straight into any unlocked world and your active scenes, discovered endings, XP, badges, daily challenges, and story history stay saved locally via <code>localStorage</code>.</p>
+        </div>
+      </div>
+
+      <div class="glass-card about-shortcuts">
+        <h3>Keyboard Shortcuts &amp; Story Engine Architecture</h3>
+        <div class="shortcuts-grid">
+          <div><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> — Select story choices quickly while reading</div>
+          <div><kbd>Backspace</kbd> / <kbd>←</kbd> — Go back to previous choice (when not typing code)</div>
+          <div><strong>Easy to Extend:</strong> Add a new story object to <code>STORIES</code> in <code>script.js</code> with <code>scenes</code> and <code>choices</code>—the UI, tracker, and ending detector adapt automatically.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>StoryQuest</strong> – Choose Your Own Adventure
+        <span class="footer-note">Every choice creates a new story.</span>
+      </div>
+      <div class="footer-links">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#explore" data-nav="explore">Explore Stories</a>
+        <a href="#progress" data-nav="progress">My Progress</a>
+        <a href="#about" data-nav="about">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

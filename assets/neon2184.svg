@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Neon Protocol 2184 illustration">
+  <defs>
+    <linearGradient id="cb" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#09071a"/><stop offset="65%" stop-color="#1e1040"/><stop offset="100%" stop-color="#0c1e3a"/>
+    </linearGradient>
+    <filter id="ng"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#cb)"/>
+  <!-- Cyber grid -->
+  <g stroke="#22d3ee" stroke-opacity="0.22" stroke-width="1">
+    <line x1="0" y1="350" x2="800" y2="350"/><line x1="0" y1="380" x2="800" y2="380"/><line x1="0" y1="415" x2="800" y2="415"/>
+    <line x1="400" y1="330" x2="60" y2="450"/><line x1="400" y1="330" x2="240" y2="450"/><line x1="400" y1="330" x2="560" y2="450"/><line x1="400" y1="330" x2="740" y2="450"/>
+  </g>
+  <!-- Towers -->
+  <rect x="70" y="130" width="95" height="220" fill="#0d132b"/>
+  <rect x="190" y="80" width="120" height="270" fill="#13193b"/>
+  <rect x="340" y="45" width="130" height="305" fill="#171f47"/>
+  <rect x="495" y="100" width="110" height="250" fill="#13193b"/>
+  <rect x="630" y="145" width="100" height="205" fill="#0d132b"/>
+  <!-- Neon strips -->
+  <g filter="url(#ng)">
+    <line x1="205" y1="115" x2="295" y2="115" stroke="#f472b6" stroke-width="4"/>
+    <line x1="360" y1="90" x2="450" y2="90" stroke="#22d3ee" stroke-width="4"/>
+    <line x1="360" y1="130" x2="450" y2="130" stroke="#a855f7" stroke-width="4"/>
+    <rect x="515" y="135" width="70" height="28" rx="4" fill="none" stroke="#22d3ee" stroke-width="3"/>
+    <circle cx="405" cy="215" r="30" fill="none" stroke="#f472b6" stroke-width="3"/>
+  </g>
+</svg>

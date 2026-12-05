@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="The Hollow Lighthouse illustration">
+  <defs>
+    <linearGradient id="storm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050814"/><stop offset="60%" stop-color="#111d36"/><stop offset="100%" stop-color="#071821"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.7"/><stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="fg"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#storm)"/>
+  <!-- Light beam -->
+  <polygon points="245,130 790,45 790,235" fill="url(#beam)"/>
+  <!-- Cliff -->
+  <path d="M0 330 L280 280 L360 345 L330 450 L0 450 Z" fill="#090d1c"/>
+  <!-- Ocean waves -->
+  <path d="M300 370 Q420 340 530 375 T800 365 L800 450 L300 450 Z" fill="#0c2638"/>
+  <path d="M310 398 Q430 375 560 402 T800 392" fill="none" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="3"/>
+  <!-- Lighthouse -->
+  <polygon points="195,290 215,145 265,145 285,290" fill="#cbd5e1"/>
+  <polygon points="205,235 210,195 270,195 275,235" fill="#1e293b"/>
+  <rect x="218" y="115" width="44" height="30" fill="#10b981" filter="url(#fg)"/>
+  <polygon points="208,115 240,80 272,115" fill="#0f172a"/>
+</svg>
